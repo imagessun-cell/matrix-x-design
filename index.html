@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATRIX X - Design Component</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 60px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #999;
+            margin: 30px 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 30px;
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .item-label {
+            margin-top: 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .item-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .item-size {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .divider {
+            height: 1px;
+            background: #333;
+            margin: 40px 0;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #fff;
+            padding: 12px 40px;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+
+        .color-swatch {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-swatch {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .shadow-swatch {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-swatch {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+        }
+
+        .avatar-swatch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0066FF 0%, #00AAFF 100%);
+        }
+
+        .avatar-swatch.circle {
+            border-radius: 50%;
+        }
+
+        .avatar-swatch.square {
+            border-radius: 20px;
+        }
+
+        .icon-swatch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-swatch.bordered {
+            border: 2px solid rgba(100, 150, 255, 0.5);
+            border-radius: 12px;
+        }
+
+        .ai-icon {
+            font-weight: 700;
+            background: linear-gradient(135deg, #6496FF 0%, #00AAFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .robot-icon {
+            font-size: 24px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="home-page" class="page active">
+        <div style="min-height: 100vh; background: linear-gradient(135deg, #001a4a 0%, #0066ff 40%, #66b3ff 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+            <h1 style="font-size: 80px; font-weight: 700; letter-spacing: 8px; color: #fff; text-shadow: 0 0 40px rgba(255, 255, 255, 0.5);">MATRIX</h1>
+            <div style="font-size: 200px; font-weight: 300; background: linear-gradient(135deg, #fff 0%, #66b3ff 50%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1;">X</div>
+            
+            <div class="nav-buttons" style="margin-top: 40px;">
+                <button class="nav-btn" onclick="showPage('color')">颜色</button>
+                <button class="nav-btn" onclick="showPage('container')">容器</button>
+                <button class="nav-btn" onclick="showPage('avatar')">头像</button>
+                <button class="nav-btn" onclick="showPage('icon')">图标</button>
+            </div>
+            
+            <div style="position: absolute; bottom: 40px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.3); padding-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.8);">
+                <div><span style="color: #00ff88; font-size: 8px;">●</span> MATRIX - X Design Component 1.0 Beta</div>
+                <div>2026</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="color-page" class="page">
+        <button class="back-btn" onclick="showPage('home')">← 返回</button>
+        
+        <div class="page-header">
+            <h1 class="page-title">颜色</h1>
+            <p class="page-subtitle">Matrix X Design Component 1.0 Beta</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">品牌色</h2>
+        <div class="grid">
+            <div class="item">
+                <div class="color-swatch" style="background: #1D63FF;"></div>
+                <div class="item-label">
+                    <div class="item-name">Blue</div>
+                    <div class="item-size">品牌蓝</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #0066FF 0%, #7A3DFF 100%);"></div>
+                <div class="item-label">
+                    <div class="item-name">AI</div>
+                    <div class="item-size">科技渐变</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="color-swatch" style="background: #00D900;"></div>
+                <div class="item-label">
+                    <div class="item-name">Green</div>
+                    <div class="item-size">绿</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="color-swatch" style="background: #FFD000;"></div>
+                <div class="item-label">
+                    <div class="item-name">Yellow</div>
+                    <div class="item-size">黄</div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="color-swatch" style="background: #FF3333;"></div>
+                <div class="item-label">
+                    <div class="item-name">Red</div>
+                    <div class="item-size">红</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">灰</h2>
+        <div class="grid">
+            <div class="item"><div class="color-swatch" style="background: #F7F7F7;"></div><div class="item-label"><div class="item-name">Gray-1</div><div class="item-size">#F7F7F7</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #F2F2F5;"></div><div class="item-label"><div class="item-name">Gray-2</div><div class="item-size">#F2F2F5</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #E0E0E0;"></div><div class="item-label"><div class="item-name">Gray-3</div><div class="item-size">#E0E0E0</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #CCCCCC;"></div><div class="item-label"><div class="item-name">Gray-4</div><div class="item-size">#CCCCCC</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #999999;"></div><div class="item-label"><div class="item-name">Gray-5</div><div class="item-size">#999999</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #666666;"></div><div class="item-label"><div class="item-name">Gray-6</div><div class="item-size">#666666</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #333333;"></div><div class="item-label"><div class="item-name">Gray-7</div><div class="item-size">#333333</div></div></div>
+        </div>
+
+        <h2 class="section-title">白</h2>
+        <div class="grid">
+            <div class="item"><div class="color-swatch" style="background: #FFFFFF;"></div><div class="item-label"><div class="item-name">White-1</div><div class="item-size">不透明度 100%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #CCCCCC;"></div><div class="item-label"><div class="item-name">White-2</div><div class="item-size">不透明度 80%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #999999;"></div><div class="item-label"><div class="item-name">White-3</div><div class="item-size">不透明度 60%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #666666;"></div><div class="item-label"><div class="item-name">White-4</div><div class="item-size">不透明度 40%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #333333;"></div><div class="item-label"><div class="item-name">White-5</div><div class="item-size">不透明度 20%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #111111;"></div><div class="item-label"><div class="item-name">White-6</div><div class="item-size">不透明度 10%</div></div></div>
+            <div class="item"><div class="color-swatch" style="background: #000000;"></div><div class="item-label"><div class="item-name">White-7</div><div class="item-size">不透明度 0%</div></div></div>
+        </div>
+
+        <div class="footer">
+            <div>Matrix X Design 企业级产品设计体系，创造高效愉悦的工作体验</div>
+            <div>Matrix X Design Component 1.0 Beta</div>
+        </div>
+    </div>
+
+    <div id="container-page" class="page">
+        <button class="back-btn" onclick="showPage('home')">← 返回</button>
+        
+        <div class="page-header">
+            <h1 class="page-title">容器</h1>
+            <p class="page-subtitle">Matrix X Design Component 1.0 Beta</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">卡片</h2>
+        <div class="grid">
+            <div class="item"><div class="card-swatch"></div><div class="item-label"><div class="item-name">Card-1</div><div class="item-size">卡片 - 默认</div></div></div>
+            <div class="item"><div class="card-swatch"></div><div class="item-label"><div class="item-name">Card-2</div><div class="item-size">卡片 - 悬浮</div></div></div>
+            <div class="item"><div class="card-swatch"></div><div class="item-label"><div class="item-name">Card-3</div><div class="item-size">卡片 - 点击</div></div></div>
+            <div class="item"><div class="card-swatch"></div><div class="item-label"><div class="item-name">Card-4</div><div class="item-size">卡片 - 禁用</div></div></div>
+            <div class="item"><div class="card-swatch"></div><div class="item-label"><div class="item-name">Card-5</div><div class="item-size">卡片 - 选中</div></div></div>
+            <div class="item"><div class="card-swatch" style="background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);"></div><div class="item-label"><div class="item-name">Card-7</div><div class="item-size">卡片 - 渐变</div></div></div>
+        </div>
+
+        <h2 class="section-title">投影</h2>
+        <div class="grid">
+            <div class="item"><div class="shadow-swatch"></div><div class="item-label"><div class="item-name">Shadow</div><div class="item-size">通用卡片投影</div></div></div>
+        </div>
+
+        <h2 class="section-title">主题展示</h2>
+        <div class="grid">
+            <div class="item"><div class="message-swatch" style="background: #E8F0FF;"></div><div class="item-label"><div class="item-name">Message-1</div><div class="item-size">普通提示</div></div></div>
+            <div class="item"><div class="message-swatch" style="background: #E8FFE8;"></div><div class="item-label"><div class="item-name">Message-2</div><div class="item-size">成功提示</div></div></div>
+            <div class="item"><div class="message-swatch" style="background: #FFF8E8;"></div><div class="item-label"><div class="item-name">Message-3</div><div class="item-size">警告提示</div></div></div>
+            <div class="item"><div class="message-swatch" style="background: #FFE8E8;"></div><div class="item-label"><div class="item-name">Message-4</div><div class="item-size">错误提示</div></div></div>
+        </div>
+
+        <div class="footer">
+            <div>Matrix X Design 企业级产品设计体系，创造高效愉悦的工作体验</div>
+            <div>Matrix X Design Component 1.0 Beta</div>
+        </div>
+    </div>
+
+    <div id="avatar-page" class="page">
+        <button class="back-btn" onclick="showPage('home')">← 返回</button>
+        
+        <div class="page-header">
+            <h1 class="page-title">头像</h1>
+            <p class="page-subtitle">Matrix X Design Component 1.0 Beta</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">头像</h2>
+        <div class="grid">
+            <div class="item"><div class="avatar-swatch circle" style="width: 192px; height: 192px;"><span class="robot-icon" style="font-size: 96px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">192*192</div></div></div>
+            <div class="item"><div class="avatar-swatch circle" style="width: 120px; height: 120px;"><span class="robot-icon" style="font-size: 60px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">120*120</div></div></div>
+            <div class="item"><div class="avatar-swatch circle" style="width: 88px; height: 88px;"><span class="robot-icon" style="font-size: 44px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">88*88</div></div></div>
+            <div class="item"><div class="avatar-swatch circle" style="width: 64px; height: 64px;"><span class="robot-icon" style="font-size: 32px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">64*64</div></div></div>
+            <div class="item"><div class="avatar-swatch circle" style="width: 32px; height: 32px;"><span class="robot-icon" style="font-size: 16px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">32*32</div></div></div>
+            <div class="item"><div class="avatar-swatch circle" style="width: 24px; height: 24px;"><span class="robot-icon" style="font-size: 12px;">🤖</span></div><div class="item-label"><div class="item-name">圆形</div><div class="item-size">24*24</div></div></div>
+        </div>
+
+        <div class="footer">
+            <div>Matrix X Design 企业级产品设计体系，创造高效愉悦的工作体验</div>
+            <div>Matrix X Design Component 1.0 Beta</div>
+        </div>
+    </div>
+
+    <div id="icon-page" class="page">
+        <button class="back-btn" onclick="showPage('home')">← 返回</button>
+        
+        <div class="page-header">
+            <h1 class="page-title">图标</h1>
+            <p class="page-subtitle">Matrix X Design Component 1.0 Beta</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="section-title">AI 图标</h2>
+        <div class="grid">
+            <div class="item"><div class="icon-swatch bordered" style="width: 192px; height: 192px;"><span class="ai-icon" style="font-size: 96px;">Ai</span></div><div class="item-label"><div class="item-name">带边框</div><div class="item-size">192*192</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 120px; height: 120px;"><span class="ai-icon" style="font-size: 60px;">Ai</span></div><div class="item-label"><div class="item-name">带边框</div><div class="item-size">120*120</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 88px; height: 88px;"><span class="ai-icon" style="font-size: 44px;">Ai</span></div><div class="item-label"><div class="item-name">有边框</div><div class="item-size">88*88</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 64px; height: 64px;"><span class="ai-icon" style="font-size: 32px;">Ai</span></div><div class="item-label"><div class="item-name">有边框</div><div class="item-size">64*64</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 32px; height: 32px;"><span class="ai-icon" style="font-size: 16px;">Ai</span></div><div class="item-label"><div class="item-name">带边框</div><div class="item-size">32*32</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 24px; height: 24px;"><span class="ai-icon" style="font-size: 12px;">Ai</span></div><div class="item-label"><div class="item-name">带边框</div><div class="item-size">24*24</div></div></div>
+            <div class="item"><div class="icon-swatch bordered" style="width: 16px; height: 16px;"><span class="ai-icon" style="font-size: 8px;">Ai</span></div><div class="item-label"><div class="item-name">带边框</div><div class="item-size">16*16</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 192px; height: 192px;"><span class="ai-icon" style="font-size: 96px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">192*192</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 120px; height: 120px;"><span class="ai-icon" style="font-size: 60px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">120*120</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 88px; height: 88px;"><span class="ai-icon" style="font-size: 44px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">88*88</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 64px; height: 64px;"><span class="ai-icon" style="font-size: 32px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">64*64</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 32px; height: 32px;"><span class="ai-icon" style="font-size: 16px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">32*32</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 24px; height: 24px;"><span class="ai-icon" style="font-size: 12px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">24*24</div></div></div>
+            <div class="item"><div class="icon-swatch" style="width: 16px; height: 16px;"><span class="ai-icon" style="font-size: 8px;">Ai</span></div><div class="item-label"><div class="item-name">无边框</div><div class="item-size">16*16</div></div></div>
+        </div>
+
+        <div class="footer">
+            <div>Matrix X Design 企业级产品设计体系，创造高效愉悦的工作体验</div>
+            <div>Matrix X Design Component 1.0 Beta</div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageName + '-page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
